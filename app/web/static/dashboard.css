@@ -1,0 +1,90 @@
+:root {
+    color-scheme: light;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f6f8fb;
+    color: #1f2937;
+}
+
+header {
+    padding: 24px;
+    background: #111827;
+    color: white;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.tier-card h3,
+.current h3 {
+    margin-top: 0;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+button {
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 14px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.actions.secondary button {
+    background: #6b7280;
+}
+
+button.danger {
+    background: #dc2626;
+}
+
+button:hover {
+    opacity: 0.94;
+}
+
+.muted {
+    color: #6b7280;
+}
+
+.status {
+    padding: 10px 14px;
+    background: #ecfeff;
+    border: 1px solid #67e8f9;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+code {
+    background: #eef2ff;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.section-block {
+    margin: 16px 0 20px;
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subscription Service Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='dashboard.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Subscription Service Dashboard</h1>
+        <p>Demo session user: <code>{{ user_id }}</code> • API-first backend with a tiny UI layer.</p>
+    </header>
+
+    <main>
+        <div class="status">
+            <strong>Current tier:</strong> {{ current_tier.name if current_tier else 'none' }}<br>
+            <strong>Subscription status:</strong> {{ current_subscription.status.value if current_subscription else 'none' }}
+        </div>
+
+        {% if current_subscription %}
+            <div class="card current">
+                <h3>Current subscription</h3>
+                <p><strong>Status:</strong> {{ current_subscription.status.value }}</p>
+                <p><strong>Tier:</strong> {{ current_tier.name if current_tier else 'Unknown' }}</p>
+                <p><strong>Period:</strong> {{ current_subscription.period.value }}</p>
+                <p><strong>Subscription ID:</strong> {{ current_subscription.id }}</p>
+            </div>
+        {% else %}
+            <p class="muted">No active subscription yet.</p>
+        {% endif %}
+
+        <section class="card section-block">
+            <h2>Quick actions</h2>
+            <p class="muted">Buttons below talk to the existing API endpoints and use the current browser session.</p>
+            {% if current_subscription and current_subscription.id %}
+                <div class="actions">
+                    <button class="danger" onclick="cancelCurrent({{ current_subscription.id }})">Cancel subscription</button>
+                </div>
+            {% else %}
+                <p class="muted">Choose a tier above to start a subscription.</p>
+            {% endif %}
+        </section>
+
+        <section>
+            <h2>Available tiers</h2>
+            {% if not tiers %}
+                <p class="muted">No tiers are configured.</p>
+            {% endif %}
+            <div class="grid">
+                {% for tier in tiers %}
+                    <article class="card tier-card">
+                        <h3>{{ tier.name }}</h3>
+                        <p>{{ tier.description or 'Flexible subscription plan' }}</p>
+                        <ul>
+                            <li>Weekly: {{ '%.2f'|format(tier.weekly_price) }} USD</li>
+                            <li>Monthly: {{ '%.2f'|format(tier.monthly_price) }} USD</li>
+                        </ul>
+                        <div class="actions">
+                            <button onclick="buyTier({{ tier.id }}, 'weekly')">Buy weekly</button>
+                            <button onclick="buyTier({{ tier.id }}, 'monthly')">Buy monthly</button>
+                        </div>
+                        <div class="actions secondary">
+                            {% if current_subscription and current_subscription.status.value == 'active' and current_subscription.provider_subscription_id %}
+                                <button onclick="changeTier({{ tier.id }})">Change current tier</button>
+                            {% else %}
+                                <button disabled title="Wait until the subscription is activated to change tiers.">Change current tier</button>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.__BOOTSTRAP__ = {{ bootstrap_state | tojson }};
+    </script>
+    <script src="{{ url_for('static', path='dashboard.js') }}"></script>
+</body>
+</html>
+
